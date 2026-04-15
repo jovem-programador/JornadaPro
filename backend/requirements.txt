@@ -1,0 +1,11 @@
+fastapi>=0.111
+uvicorn[standard]
+pdfplumber
+anthropic
+sqlalchemy[asyncio]
+asyncpg
+alembic
+pydantic-settings
+python-jose[cryptography]
+python-multipart
+redis
