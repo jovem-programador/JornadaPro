@@ -8,4 +8,6 @@ alembic
 pydantic-settings
 python-jose[cryptography]
 python-multipart
+passlib[bcrypt]
+bcrypt==3.2.2
 redis

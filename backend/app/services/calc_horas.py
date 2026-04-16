@@ -95,12 +95,12 @@ def calcular_he_50(
     if is_domingo or feriado:
         return 0
 
-    # Sábado noturno: apenas até 00:00
+    # Sábado noturno: contabiliza apenas o tempo trabalhado até 00:00 (jornada completa = HE)
     if is_sabado and turno == "noturno":
         inicio_min = _hhmm_to_min(inicio)
         if inicio_min is not None:
             ate_meia_noite = (24 * 60 - inicio_min) - 60  # menos intervalo
-            return max(0, ate_meia_noite - JORNADA_BASE_MIN)
+            return max(0, ate_meia_noite)
 
     # Sábado diurno: jornada completa trabalhada como HE
     if is_sabado and turno == "diurno":

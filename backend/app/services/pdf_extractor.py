@@ -117,10 +117,10 @@ async def extrair_espelho_pdf(file_bytes: bytes, nome_arquivo: str = "") -> Extr
         raise ValueError("PDF sem conteúdo legível. Verifique se o arquivo não está protegido.")
 
     # 2. Chamada à Claude API
-    client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY)
+    client = anthropic.AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY)
 
     try:
-        mensagem = client.messages.create(
+        mensagem = await client.messages.create(
             model="claude-opus-4-5",
             max_tokens=8192,
             messages=[

@@ -19,7 +19,7 @@ from app.services.pdf_extractor import extrair_espelho_pdf
 from app.services.ciclo_filter import filtrar_registros_por_ciclo, calcular_ciclo
 from app.services.calc_horas import (
     calcular_he_50, calcular_he_100, calcular_adn,
-    calcular_trabalhado, calcular_totais_espelho
+    calcular_trabalhado, calcular_saldo, calcular_totais_espelho
 )
 
 logger = logging.getLogger(__name__)
@@ -169,6 +169,7 @@ async def upload_pdf(
                         data_obj, reg.feriado, reg.presenca
                     )
                     trab = calcular_trabalhado(inicio_str, saida_str) if reg.presenca else None
+                    saldo = calcular_saldo(inicio_str, saida_str, reg.presenca)
 
                     registro_db = RegistroPonto(
                         espelho_id=espelho.id,
@@ -179,6 +180,7 @@ async def upload_pdf(
                         hora_inicio=to_time(inicio_str),
                         hora_saida=to_time(saida_str),
                         horas_realizadas=round(trab / 60, 2) if trab else None,
+                        horas_positivas=round(saldo / 60, 2) if saldo is not None else None,
                         hora_noturna=reg.hora_noturna,
                         feriado=reg.feriado,
                         observacao=reg.observacao,
